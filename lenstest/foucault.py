@@ -27,21 +27,26 @@ def _transmitted(RoC, x_offset, z_offset, X, Y, conic=0, phi=0, mask=False, A=0)
         conic: conic constant or Schwartzchild constant [-]
         phi: CCW rotation of knife edge from vertical [radians]
         mask: show knife edge without lens/mirror effects
-        A: coefficient of spherical aberration
+        A: spherical aberration [1/mm³]
 
     Returns:
         1D boolean array describing points blocked by knife edge
     """
-    if mask:
-        sagitta = 0
-    else:
-        sagitta = lenstest.lenstest.sagitta(RoC, conic, X, Y, A=A)
-
     # rotate points
     Xr = X * np.cos(phi) + Y * np.sin(phi)
 
     # x values of rays intersecting plane of knife edge
-    Lx = Xr * (-z_offset - sagitta * conic) / (RoC + sagitta * conic)
+    if mask:
+        Lx = Xr * -z_offset / RoC
+    elif np.isinf(conic):
+        Lx = Xr  # light normal to a flat surface never focuses
+    else:
+        sagitta = lenstest.lenstest.sagitta(RoC, conic, X, Y)
+        Lx = Xr * (-z_offset - sagitta * conic) / (RoC + sagitta * conic)
+
+    # spherical aberration, A*r**4, adds 4*A*r**3 to the slope of the surface
+    if not mask:
+        Lx = Lx - Xr * 4 * A * (X**2 + Y**2) * (RoC + z_offset)
 
     # True/False array if points miss knife edge
     T_mask = Lx < x_offset
@@ -59,6 +64,9 @@ def gram(D, RoC, x_offset, z_offset, conic=0, phi=0, N=100000, invert=False, on_
     The knife edge is displaced from the center of the mirror by x_offset.
 
     The knife edge is oriented its edge is vertical when phi=0.
+
+    Spherical aberration adds A*r**4 to the height of the surface.  A sphere with
+    A=K/(8*RoC**3) has nearly the same image as a surface with a conic constant K.
 
     The conic section is specified by conic:
           conic = ∞ for surface that is flat
@@ -190,7 +198,7 @@ def plot_knife_and_screen(D, RoC, x_offset, z_offset, conic=0, phi=0, init=True,
 
     # Draw circle showing spotsize in the knife edge plane
     r_geometric = abs(D / 2 / RoC * z_offset)  # mm
-    r_diffraction = 0.5 * 1e-6 * (RoC / 2) / D  # mm
+    r_diffraction = 0.5 * 1e-3 * (RoC / 2) / D  # mm, for a wavelength of 1e-3 mm
     r_spot = max(r_geometric, r_diffraction)
     lenstest.lenstest.draw_circle(r_spot, color="blue")
 

@@ -3,9 +3,9 @@ type: software
 message: If you use this software, please cite it as below.
 title: 'lenstest: A Python module for non-interferometric testing of mirrors and lenses'
 version: 1.0.1
-doi: 10.5281/zenodo.8417591
+doi: 10.5281/zenodo.8417590
 date-released: '2026-01-14'
-url: https://doi.org/10.5281/zenodo.8417591
+url: https://doi.org/10.5281/zenodo.8417590
 repository-code: https://github.com/scottprahl/lenstest
 license: MIT
 authors:
@@ -40,8 +40,8 @@ preferred-citation:
     lenses'
   year: 2026
   version: 1.0.1
-  doi: 10.5281/zenodo.8417591
-  url: https://doi.org/10.5281/zenodo.8417591
+  doi: 10.5281/zenodo.8417590
+  url: https://doi.org/10.5281/zenodo.8417590
   authors:
   - family-names: Prahl
     given-names: Scott

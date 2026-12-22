@@ -42,16 +42,17 @@ def _transmitted(RoC, lpm, z_offset, X, Y, conic=0, mask=False, phi=0):
     Returns:
         1D boolean array describing points blocked by Ronchi ruling
     """
-    if mask:
-        sagitta = 0
-    else:
-        sagitta = lenstest_core.sagitta(RoC, conic, X, Y)
-
     # rotate points
     Xr = X * np.cos(phi) + Y * np.sin(phi)
 
     # x values of rays intersecting Ronchi ruling plane
-    Lx = Xr * (-z_offset - sagitta * conic) / (RoC + sagitta * conic)
+    if mask:
+        Lx = Xr * -z_offset / RoC
+    elif np.isinf(conic):
+        Lx = Xr  # light normal to a flat surface never focuses
+    else:
+        sagitta = lenstest_core.sagitta(RoC, conic, X, Y)
+        Lx = Xr * (-z_offset - sagitta * conic) / (RoC + sagitta * conic)
 
     # scale so even values pass through ruling
     T = (np.abs(4 * lpm * Lx) + 0.5).astype(int)
@@ -189,7 +190,7 @@ def plot_ruling_and_screen(D, RoC, lpm, z_offset, conic=0, phi=0, init=True, on_
 
     # Draw circle showing spotsize at location of ruling
     r_geometric = abs(D / 2 / RoC * z_offset)  # mm
-    r_diffraction = 0.5 * 1e-6 * (RoC / 2) / D  # mm
+    r_diffraction = 0.5 * 1e-3 * (RoC / 2) / D  # mm, for a wavelength of 1e-3 mm
     r_spot = max(r_geometric, r_diffraction)
     lenstest_core.draw_circle(r_spot, color="blue")
     if invert:
@@ -226,7 +227,7 @@ def plot_ruling_and_screen(D, RoC, lpm, z_offset, conic=0, phi=0, init=True, on_
     size = D / 2 * 1.2
     plt.ylim(-size, size)
     plt.xlim(-size, size)
-    plt.title("%.0fmm from Focus)" % RoC)
+    plt.title("%.0fmm from Focus" % RoC)
     plt.xlabel("Screen x (mm)")
     plt.ylabel("Screen y (mm)")
 

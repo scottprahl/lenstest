@@ -1,32 +1,39 @@
 .DS_Store
-*.pyc
 .cache/
+.coverage
+.coverage.*
+.gh-pages/
 .jupyterlite.doit.db
-.pytest_cache/
-.ruff_cache/
+.lite_src/
+.rcheck/
+.tox/
 .venv/
 
-dist/
-docs/.ipynb_checkpoints/
+_site/
+
+*.pyc
+
+meta.yaml
+uv.lock
+
+docs/*pdf
+docs/.ipynb_checkpoints
 docs/_build/
 docs/api/
+dist/
+
+lenstest/__pycache__/
+lenstest.egg-info/
+
+htmlcov/
+
+.pytest_cache/
+.ruff_cache/
 docs/aket6.cpp
 docs/aket6.py
 docs/cordero02 - Algorithm for the simulation of ronchigrams.pdf
 docs/ronchi.bas
-lenstest/__pycache__
-lenstest.egg-info/
 todo
 lite/
 tests/__pycache__/
-
-# JupyterLite build artifacts
-_site/
-.lite_src/
-.jupyterlite.doit.db
-
-# GitHub Pages deployment worktree
-.gh-pages/
-
-# Temporary files
 .tmp

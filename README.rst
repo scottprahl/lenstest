@@ -1,36 +1,40 @@
-.. |pypi| image:: https://img.shields.io/pypi/v/lenstest?color=68CA66
-   :target: https://pypi.org/project/lenstest/
-   :alt: pypi
-
-.. |github| image:: https://img.shields.io/github/v/tag/scottprahl/lenstest?label=github&color=v
-   :target: https://github.com/scottprahl/lenstest
-   :alt: github
-
-.. |conda| image:: https://img.shields.io/conda/vn/conda-forge/lenstest?label=conda&color=68CA66
-   :target: https://github.com/conda-forge/lenstest-feedstock
-   :alt: conda
-
-.. |doi| image:: https://zenodo.org/badge/DOI/10.5281/zenodo.8417590.svg
-   :target: https://doi.org/10.5281/zenodo.8417590
-   :alt: DOI
-
-.. |license| image:: https://img.shields.io/github/license/scottprahl/lenstest?color=68CA66
-   :target: https://github.com/scottprahl/lenstest/blob/main/LICENSE.txt
-   :alt: License
-
-.. |test| image:: https://github.com/scottprahl/lenstest/actions/workflows/test.yaml/badge.svg
+.. |test-badge| image:: https://github.com/scottprahl/lenstest/actions/workflows/test.yaml/badge.svg
    :target: https://github.com/scottprahl/lenstest/actions/workflows/test.yaml
-   :alt: testing
+   :alt: Testing
 
-.. |docs| image:: https://readthedocs.org/projects/lenstest/badge?color=68CA66
-  :target: https://lenstest.readthedocs.io
-  :alt: docs
+.. |coverage-badge| image:: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/scottprahl/lenstest/badges/coverage.json
+   :target: https://github.com/scottprahl/lenstest/actions/workflows/test.yaml
+   :alt: Coverage
 
-.. |downloads| image:: https://img.shields.io/pypi/dm/lenstest?color=68CA66
+.. |pypi-badge| image:: https://img.shields.io/pypi/v/lenstest?color=4c1
+   :target: https://pypi.org/project/lenstest/
+   :alt: PyPI
+
+.. |pyversions-badge| image:: https://img.shields.io/pypi/pyversions/lenstest?color=4c1
+   :target: https://pypi.org/project/lenstest/
+   :alt: Python versions
+
+.. |conda-badge| image:: https://img.shields.io/conda/vn/conda-forge/lenstest?label=conda&color=4c1
+   :target: https://github.com/conda-forge/lenstest-feedstock
+   :alt: Conda
+
+.. |downloads-badge| image:: https://img.shields.io/pypi/dm/lenstest?color=4c1
    :target: https://pypi.org/project/lenstest/
    :alt: Downloads
 
-.. |lite| image:: https://img.shields.io/badge/try-JupyterLite-68CA66.svg
+.. |license-badge| image:: https://img.shields.io/github/license/scottprahl/lenstest?color=4c1
+   :target: https://github.com/scottprahl/lenstest/blob/main/LICENSE.txt
+   :alt: License
+
+.. |readthedocs-badge| image:: https://readthedocs.org/projects/lenstest/badge
+   :target: https://lenstest.readthedocs.io
+   :alt: Docs
+
+.. |doi-badge| image:: https://img.shields.io/badge/DOI-10.5281%2Fzenodo.8417590-4c1
+   :target: https://doi.org/10.5281/zenodo.8417590
+   :alt: DOI
+
+.. |lite-badge| image:: https://img.shields.io/badge/try-JupyterLite-4c1.svg
    :target: https://scottprahl.github.io/lenstest/
    :alt: Try JupyterLite
 
@@ -38,21 +42,20 @@
 lenstest
 ========
 
-|pypi| |github| |conda| |doi|
-
-|license| |test| |docs| |downloads|
-
-|lite|
-
-__________
+=================  =====================================================================
+**Testing**        |test-badge| |coverage-badge|
+**Package**        |pypi-badge| |conda-badge| |pyversions-badge| |downloads-badge|
+**Documentation**  |readthedocs-badge| |doi-badge| |license-badge|
+**Explore**        |lite-badge|
+=================  =====================================================================
 
 ``lenstest`` is a collection of routines for non-interferometric testing of lenses
 and mirrors. This package contains code for the
-Foucault Knife Edge Test and the Ronchi Ruling Test. With `lenstest`, users can
+Foucault Knife Edge Test and the Ronchi Ruling Test. With ``lenstest``, users can
 test the quality of their lenses and mirrors without the need for
 interferometric equipment. 
 
-Detailed documentation is available at <https://lenstest.readthedocs.io>.
+Detailed documentation is available at https://lenstest.readthedocs.io.
 
 
 Installation
@@ -68,7 +71,7 @@ Installation
 
 or use immediately by clicking the Jupyterlite button below
 
-    |lite|
+    |lite-badge|
 
 Foucault Example
 ----------------
@@ -136,7 +139,7 @@ Ronchi Example
 
 Produces
 
-.. code-block: text
+.. code-block:: text
 
         Mirror Diameter = 10000 mm
                      F# = 5.0
@@ -151,25 +154,42 @@ Produces
 Citation
 --------
 
-If you use lenstest in academic, instructional, or applied technical work, please cite:
+If you use ``lenstest`` in academic, instructional, or applied technical work, please cite:
 
-Prahl, S. (2026). lenstest: A Python module for non-interferometric testing of mirrors and lenses (Version 1.0.1) 
-Computer Software. Zenodo. https://doi.org/10.5281/zenodo.8417590
+Prahl, S. (2026). *lenstest: A Python module for non-interferometric testing of mirrors and lenses* (Version 1.0.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.8417590
 
 BibTeX
-^^^^^^
+~~~~~~
 
 .. code-block:: bibtex
 
-    @software{lenstest_prahl_2026,
-    author = {Scott Prahl},
-    title = {lenstest: A Python module for non-interferometric testing of mirrors and lenses},
-    year = {2026},
-    version = {1.0.1},
-    doi = {10.5281/zenodo.8417590},
-    url = {https://github.com/scottprahl/lenstest},
-    publisher = {Zenodo}
-    }
+   @software{lenstest_prahl_2026,
+     author    = {Scott Prahl},
+     title     = {lenstest: A Python module for non-interferometric testing of mirrors and lenses},
+     year      = {2026},
+     version   = {1.0.1},
+     doi       = {10.5281/zenodo.8417590},
+     url       = {https://github.com/scottprahl/lenstest},
+     publisher = {Zenodo}
+   }
+
+Citing an earlier version
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The DOI above always resolves to the newest release.  Zenodo also assigns a separate DOI
+to each release.  To cite the version that you used:
+
+1. Find your version with ``print(lenstest.__version__)``.
+2. Open the `Zenodo record <https://doi.org/10.5281/zenodo.8417590>`_ and select that
+   version from the list of versions.
+3. In the citation above, replace the version, the year, and the DOI with those shown on
+   that page.
+
+For example, version 1.0.0 was released in 2025 and its DOI is
+`10.5281/zenodo.17782628 <https://doi.org/10.5281/zenodo.17782628>`_.
+
+Releases before 0.9.0 are not archived on Zenodo.  For these, give the version number and
+the URL https://github.com/scottprahl/lenstest instead of a DOI.
 
 License
 -------

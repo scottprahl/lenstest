@@ -50,7 +50,10 @@ def sagitta(RoC, conic, X, Y, A=0, D=0):
     """
     # find the x value where the ray passes through the Ronchi ruling
     rho_sqr = X**2 + Y**2
-    heights = rho_sqr / (RoC + np.sqrt(RoC * RoC - (1 + conic) * rho_sqr))
+    if np.isinf(conic):
+        heights = 0.0 * rho_sqr
+    else:
+        heights = rho_sqr / (RoC + np.sqrt(RoC * RoC - (1 + conic) * rho_sqr))
     heights += A * rho_sqr**2
     heights += D * rho_sqr
     return heights

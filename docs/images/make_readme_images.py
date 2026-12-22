@@ -1,39 +1,43 @@
-"""Create the images needed for README.rst."""
+"""Generate the images in README.rst, using the code shown there."""
+
+from pathlib import Path
 
 import matplotlib.pyplot as plt
+
 import lenstest
+
+# not in docs/images because the pages of older releases on pypi.org link to docs/*.png
+DOCS = Path(__file__).resolve().parents[1]
+
+
+def save(name):
+    """Save the current figure in docs."""
+    plt.savefig(DOCS / name, dpi=300)
+    plt.close("all")
+    print(f"wrote {DOCS / name}")
 
 
 def make_foucault_images():
-    """Create Foucault image for README.rst."""
+    """Layout of a Foucault test, and what is seen on the screen."""
     D = 200
     RoC = 400
     z_offset = 10
     x_offset = -0.5
 
     lenstest.foucault.plot_lens_layout(D, RoC, x_offset, z_offset)
-    plt.savefig("foucault_layout.png", dpi=300)
-    # plt.show()
+    save("foucault_layout.png")
 
     lenstest.foucault.plot_knife_and_screen(D, RoC, x_offset, z_offset)
-    plt.savefig("foucault_diagram.png", dpi=300)
-    # plt.show()
+    save("foucault_diagram.png")
 
 
-def make_ronchi_images():
-    """Create Ronchi image for README.rst."""
+def make_ronchi_image():
+    """Ronchigrams of a 10 meter parabolic mirror."""
     D = 10000  # 10 meter mirror
     F = 5
     conic = -1
-    lp_per_mm = 0.133  # grating frequency lp/mm
-
+    lp_per_mm = 0.133  # grating frequency line-pairs/mm
     RoC = F * D * 2
-
-    print("    Mirror Diameter = %.0f mm" % D)
-    print("                 F# = %.1f" % F)
-    print("Radius of Curvature = %.0f mm" % RoC)
-    print("       Focal Length = %.0f mm" % (RoC / 2))
-    print("   Ronchi Frequency = %.3f lp/mm" % lp_per_mm)
 
     plt.subplots(2, 3, figsize=(13, 8))
 
@@ -48,16 +52,10 @@ def make_ronchi_images():
             plt.yticks([])
         if i in [0, 1, 2]:
             plt.xticks([])
-    plt.savefig("ronchi.png", dpi=300)
-    # plt.show()
+    save("ronchi.png")
 
 
-def main():
-    """Create all images for README.rst."""
-    make_foucault_images()
-    make_ronchi_images()
-
-
-# Run the test case
 if __name__ == "__main__":
-    main()
+    plt.switch_backend("Agg")
+    make_foucault_images()
+    make_ronchi_image()
