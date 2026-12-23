@@ -156,7 +156,7 @@ Citation
 
 If you use ``lenstest`` in academic, instructional, or applied technical work, please cite:
 
-Prahl, S. (2026). *lenstest: A Python module for non-interferometric testing of mirrors and lenses* (Version 1.0.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.8417590
+Prahl, S. (2026). *lenstest: A Python module for non-interferometric testing of mirrors and lenses* (Version 1.0.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.8417590
 
 BibTeX
 ~~~~~~
@@ -167,7 +167,7 @@ BibTeX
      author    = {Scott Prahl},
      title     = {lenstest: A Python module for non-interferometric testing of mirrors and lenses},
      year      = {2026},
-     version   = {1.0.1},
+     version   = {1.0.2},
      doi       = {10.5281/zenodo.8417590},
      url       = {https://github.com/scottprahl/lenstest},
      publisher = {Zenodo}

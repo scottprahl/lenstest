@@ -5,7 +5,7 @@ Documentation and examples are at <https://lenstest.readthedocs.io>
 
 """
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 __author__ = "Scott Prahl"
 __email__ = "scott.prahl@oit.edu"
 __copyright__ = "2021-26, Scott Prahl"

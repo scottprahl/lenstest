@@ -1,7 +1,7 @@
 Changelog
 =========
 
-1.0.2 (unreleased)
+1.0.2 (2026-12-23)
 ------------------
 * require Python 3.11 or later, and support Python 3.15
 * fix the size of the beam at the focus in ``foucault.plot_knife_and_screen()`` and ``ronchi.plot_ruling_and_screen()``, which was 1000 times too small
