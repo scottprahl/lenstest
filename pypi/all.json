@@ -1,24 +1,24 @@
 {
   "lenstest": {
     "releases": {
-      "1.0.1": [
+      "1.0.2": [
         {
           "comment_text": "",
           "digests": {
-            "md5": "d731d7756e2b17a9594f832da6814073",
-            "sha256": "020211bdf414e5d663f342e906e8983d9dffcd053fb3993307bf3005e4be9293"
+            "md5": "f6c1c6217da34cc2eb217510549ad1fe",
+            "sha256": "1d0c2841e69523072cb88aad4454469aba996d095b36c690c440ba2e4136a089"
           },
           "downloads": -1,
-          "filename": "lenstest-1.0.1-py3-none-any.whl",
+          "filename": "lenstest-1.0.2-py3-none-any.whl",
           "has_sig": false,
-          "md5_digest": "d731d7756e2b17a9594f832da6814073",
+          "md5_digest": "f6c1c6217da34cc2eb217510549ad1fe",
           "packagetype": "bdist_wheel",
           "python_version": "py3",
-          "requires_python": ">=3.10",
-          "size": 13140,
-          "upload_time": "2026-02-22T17:58:30.320566Z",
-          "upload_time_iso_8601": "2026-02-22T17:58:30.320566Z",
-          "url": "./lenstest-1.0.1-py3-none-any.whl",
+          "requires_python": ">=3.11",
+          "size": 13794,
+          "upload_time": "2026-12-23T22:21:52.921192Z",
+          "upload_time_iso_8601": "2026-12-23T22:21:52.921192Z",
+          "url": "./lenstest-1.0.2-py3-none-any.whl",
           "yanked": false,
           "yanked_reason": null
         }
